@@ -282,6 +282,7 @@ struct EditChoreView: View {
                 updateChore()
                 
             }
+            
             .disabled(enjectedChore.isEmpty || enjectedChore == " " || DateManager.isTooCurrent(date: selectedDate, time: selectedTime, recurrance: enjectedRecursiveValue))
             .fontWeight(.bold)
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -302,6 +303,7 @@ struct EditChoreView: View {
                     message: Text("That chore already exists."),
                         
                         dismissButton: .default(Text("OK"))
+                    
                     )
                 } else {
                     
@@ -436,11 +438,7 @@ Spacer()
             }
         }
         
-        enjectedChore = ""
         isChoreExisting = hasChore
-        enjectedWeekday = .sunday
-        enjectedMonthDate = 1
-        enjectedRecursiveValue = .none
         showEditAlert = true
         isFocused = false
         }
