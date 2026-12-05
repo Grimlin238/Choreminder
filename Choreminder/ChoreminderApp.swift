@@ -18,7 +18,6 @@ struct ChoreminderApp: App {
             MainView()
                 .environmentObject(choreStore)
                 .onAppear {
-                    NotificationManager.requestPermission()
                     BackgroundTaskManager.registerBackgroundTask()
                     BackgroundTaskManager.scheduleAppRefreshTask()
                 }

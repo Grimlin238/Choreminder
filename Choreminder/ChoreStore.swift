@@ -43,12 +43,12 @@ class ChoreStore: ObservableObject {
     
     @Published var welcomeScreens: [Welcome] = [
         
-        Welcome(title: "Welcome to Chore", body: "This is chore, an app reminding you to get things done."),
+        Welcome(title: "Welcome to Chore", body: "This is Chore, your reminder companion."),
         Welcome(title: "All Your Chores at a Glance", body: "See all of your chores due today at a glance, and expand the other sections to view thoughs as well."),
         Welcome(title: "Schedule Any Kind of Chore.", body: "Whether you want to be reminded once, everyday, every week or month, Chore has got you covered."),
         Welcome(title: "A Nudge Every Morning", body: "If you've got stuff to do today, Chore can remind you in the morning to open the app. YOu can also change the time CHore nudges you as well in settings."),
-        Welcome(title: "An Easy to Use Interface", body: "Chore was made to be as simple as possible. Tap a Chore to edit or delete it, swipe left to delete, swipe right on things due today to mark/unmark as complete, and diferent screens like My Chores, and Create a CHore are on different tabs, allowing you to switch back and forth with ease."),
-        Welcome(title: "Quick Question! What are you Waiting For?", body: "Tap Get Started and begin making your chore list. :-)")
+        Welcome(title: "An Easy to Use Interface", body: "Chore was built from the ground up to be as simple as possible. Tap a Chore to edit or delete it, swipe left to delete, swipe right on things due today to mark/unmark as complete, and diferent screens like My Chores, and New CHore are on different tabs, allowing you to switch back and forth with ease."),
+        Welcome(title: "Quick Question! What are you Waiting For?", body: "Tap Get Started, allow notifications, and begin making your Chore list. :-)")
         
     ]
     

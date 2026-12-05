@@ -382,6 +382,9 @@ struct MyChoreView: View {
             .foregroundColor(.white)
             .onAppear {
                 focus = true
+                
+                NotificationManager.requestPermission()
+                
                 choreStore.removePastChores()
                 choreStore.sortChoreList()
              
