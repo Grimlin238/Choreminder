@@ -9,6 +9,7 @@
  */
 
 import SwiftUI
+import StoreKit
 
 struct MyChoreView: View {
 
@@ -35,6 +36,27 @@ struct MyChoreView: View {
     @State private var numWeekly = 0
 
     @State private var numMonthly = 0
+
+    
+    @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
+
+    @AppStorage("myChoreViewOpenCount")
+    private var myChoreViewOpenCount = 0
+
+    @AppStorage("lastReviewMilestoneAttempted")
+    private var lastReviewMilestoneAttempted = 0
+
+    @AppStorage("lastReviewRequestTimestamp")
+    private var lastReviewRequestTimestamp = 0.0
+
+    private let reviewMilestones = [5, 10, 20]
+    private let reviewCooldown: TimeInterval = 14 * 24 * 60 * 60
+    private let reviewDelay: UInt64 = 10_000_000_000
+
+    private var reviewTaskID: String {
+        "\(myChoreViewOpenCount)-\(scenePhase == .active)"
+    }
 
     private var todayView: some View {
 
@@ -662,7 +684,54 @@ struct MyChoreView: View {
 
                 numMonthly = choreStore.numMonthly()
 
+                
+                myChoreViewOpenCount += 1
+                
             }
+            
+            
+           .task(id: reviewTaskID) {
+               guard scenePhase == .active,
+                     let milestone = reviewMilestones.first(where: {
+                         $0 > lastReviewMilestoneAttempted &&
+                         $0 <= myChoreViewOpenCount
+                     }) else {
+                   return
+               }
+
+               if milestone > 5, lastReviewRequestTimestamp > 0 {
+                   let elapsed = Date().timeIntervalSince1970 - lastReviewRequestTimestamp
+
+                   guard elapsed >= reviewCooldown else {
+                       return
+                   }
+               }
+
+               do {
+                   try await Task.sleep(nanoseconds: reviewDelay)
+               } catch {
+                   return
+               }
+
+               guard scenePhase == .active,
+                     milestone > lastReviewMilestoneAttempted else {
+                   return
+               }
+
+               let now = Date().timeIntervalSince1970
+
+               if milestone > 5, lastReviewRequestTimestamp > 0 {
+                   guard now - lastReviewRequestTimestamp >= reviewCooldown else {
+                       return
+                   }
+               }
+
+               lastReviewMilestoneAttempted = milestone
+               lastReviewRequestTimestamp = now
+
+               await requestReview()
+           }
+
 
         }
 
