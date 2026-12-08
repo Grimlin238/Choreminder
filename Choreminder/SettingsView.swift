@@ -52,7 +52,7 @@ struct SettingsView: View {
                 }
         
         .padding()
-        
+
     }
     
     private var sendMonthlyView: some View {
@@ -67,8 +67,15 @@ struct SettingsView: View {
         }
                  
                 .onChange(of: sendEveryMonth) { isOn, _ in
-                    
-                    NotificationManager.scheduleCheckin(time: reminderHour, sendMonthly: isOn)
+                    if sendEveryMonth {
+                        
+                        NotificationManager.scheduleCheckin(time: reminderHour, sendMonthly: isOn)
+                        
+                    } else {
+                        
+                        NotificationManager.cancelCheckins(checkin: "Monthly Check-in")
+                        
+                    }
                     
                 }
                  
