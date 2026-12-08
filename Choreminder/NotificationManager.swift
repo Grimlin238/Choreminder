@@ -127,9 +127,9 @@ class NotificationManager: ObservableObject {
     
     static func scheduleCheckin(time: Int, sendMonthly: Bool) {
         
-        let canCheckin = UserDefaults.standard.bool(forKey: "checkin")
+        let canCheckinDaily = UserDefaults.standard.bool(forKey: "checkin")
         
-        if canCheckin {
+        if canCheckinDaily {
             
             scheduleDailyCheckin(reminderHour: time)
             
