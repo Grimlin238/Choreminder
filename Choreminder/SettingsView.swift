@@ -12,7 +12,8 @@ struct SettingsView: View {
     @EnvironmentObject var choreStore: ChoreStore
     @AppStorage("userReminderHour") private var reminderHour: Int = 9
     @AppStorage("userSendMonthly") private var sendEveryMonth: Bool = false
-    @AppStorage("checkIn") private var toggleCheckIn: Bool = false
+
+    @AppStorage("checkin") private var toggleCheckIn: Bool = false
     
     @AccessibilityFocusState private var focus: Bool
     
@@ -37,17 +38,19 @@ struct SettingsView: View {
                 Spacer()
             }
             }
-                .onChange(of: reminderHour) { hour, _ in
+                .onChange(of: toggleCheckIn) { isOn, _ in
                     
-                    NotificationManager.scheduleCheckin(time: reminderHour, sendMonthly: sendEveryMonth)
+                    if !toggleCheckIn {
+                        
+                        NotificationManager.cancelCheckins(checkin: "Daily Check-in")
+                        
+                    } else {
+                        NotificationManager.scheduleCheckin(time: reminderHour, sendMonthly: sendEveryMonth)
+                        
+                    }
                     
                 }
         
-                .onChange(of: toggleCheckIn) { value, _ in
-                    
-                    NotificationManager.cancelCheckins(checkin: "Daily Check-in")
-                    
-                    }
         .padding()
         
     }

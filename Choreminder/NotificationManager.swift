@@ -124,12 +124,22 @@ class NotificationManager: ObservableObject {
     static func cancelNotification(identifier: [String]) {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: identifier)
     }
+    
     static func scheduleCheckin(time: Int, sendMonthly: Bool) {
-        scheduleDailyCheckin(reminderHour: time)
+        
+        let canCheckin = UserDefaults.standard.bool(forKey: "checkin")
+        
+        if canCheckin {
+            
+            scheduleDailyCheckin(reminderHour: time)
+            
+        }
+        
         if sendMonthly {
             scheduleMonthlyCheckin(reminderHour: time)
         }
     }
+    
     private static func scheduleDailyCheckin(reminderHour: Int) {
         cancelCheckins(checkin: "Daily Check-in")
         let calendar = Calendar.current
