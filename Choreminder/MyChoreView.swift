@@ -869,6 +869,8 @@ struct MyChoreView: View {
 
     private func rescheduleChore(_ chore: Chore) {
             
+        NotificationManager.cancelNotification(identifier: chore.notificationIds)
+        
         let title = NotificationManager.getNotificationTitle(for: chore.recurring)
 
         let body = NotificationManager.getNotificationBody(
