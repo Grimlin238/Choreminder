@@ -19,7 +19,7 @@ struct GetSupportView: View {
             Button("Get Support") {
                 
                 
-                if let emailUrl = URL(string:"mailto:m.daniels719@icloud.com?subject=Support%20With%20Chore.%20Version%201.0.1") {
+                if let emailUrl = URL(string:"mailto:m.daniels719@icloud.com?subject=Support%20With%20Chore.%20Version%201.1") {
                     
                     UIApplication.shared.open(emailUrl)
                     

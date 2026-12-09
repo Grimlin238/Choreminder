@@ -95,7 +95,7 @@ struct SettingsView: View {
                 .padding(.horizontal, 16)
             
             Spacer()
-            Text("App Version: 1.0.1")
+            Text("App Version: 1.1")
                 .padding(.bottom, 16)
         }
         .background(Color.indigo)
