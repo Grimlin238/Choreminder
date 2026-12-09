@@ -31,7 +31,7 @@ class ChoreStore: ObservableObject {
         Help(header: "Deleting a Chore", body: "To delete a Chore, tap on a Chore category to expand it. Then, simply swipe right on the Chore you'd like to delete and tap the Delete button that appears to the right of it.\nAlternatively, you can tap on the Chore and tap Delete from the edit screen that appears and confirm deletion."),
         Help(header: "Editing a Chore", body: "To edit a Chore, expand one of the Chore categories. Then tap on the Chore you'd like to edit. An edit screen will appear allowing you to perform your changes.\nWhen you're done, tap Save Edit and confirm your changes. YOu'll then be brought back to the My Chores screen, and you'll imediately see the change."),
         Help(header: "The Upcoming Chores category", body: "The Upcoming Chores category shows you the 10 upcoming chores for the current month, so you can focus on what's important. \nAs you move through the month, the category will adjust to show you the 10 upcoming chores from the current date onward.\nNote: If the item you added is recurring, it will not show up in the Upcoming Chores category."),
-        Help(header: "Marking Chores as Complete / Incomplete", body: "The due today category will show you everything that's due today. To mark a Chore as complete, swipe right on the CHore and tap Mark as Complete. To undo, swipe right and tap Mark as incomplete\nChores switch from red to yellow when marked as complete.\nNote: Marking a Chore as complete will cancel the reminder.  YOu can reschedule by marking it as incomplete, or by deleting and adding a new one.\nNote: Since daily, weekly, and monthly chores are recurring, and upcoming only show incoming chores, you can't mark them as complete."),
+        Help(header: "Marking Chores as Complete / Incomplete", body: "Each category allows you to mark a Chore as complete or incomplete.\nTo mark a Chore as complete, swipe right on the CHore and tap Mark as Complete. To undo, swipe right and tap Mark as incomplete\nChores switch from red to yellow when marked as complete.\nNote: Marking a Chore as complete will cancel the reminder.  YOu can reschedule by marking it as incomplete, or by deleting and adding a new one.\nNote: You can not mark upcoming Chores as incomplete or complete."),
         Help(header: "Creating a Chore", body: "At the bottom of the screen, tap New CHore. A Chore creation screen will appear allowing you to enter a chore, after which you can select a date you'd like to be reminded on, and a time. When done, tap Add to My Chores"),
         Help(header: "Scheduling a Daily Chore", body: "One of the amazing features of Chore is its granularity. This means you can schedule daily, weekly, and monthly Chores.\nTo schedule a daily chore, tap New Chore at the bottom of the screen. Then, enter a Chore in the text box. Next, tap to open the frequency picker to select daily. Afterwords, select a time from the time picker and tap Add to My Chores. Chore will then remind you everyday at the time you selected."),
         Help(header: "Scheduling a Weekly Chore", body: "You can use Chore to remind you to do things weekly, like taking out the trash, or of a due date for an assignment.\nTap New CHore at the bottom of the screen, enter a chore, then open the frequency picker and select weekly.\nNext, open the weekday picker and select a day of the week. Afterwords, select a time from the time picker, and tap Add to My Chores. Chore will then remind you on the selected weekday at the selected time."),
@@ -47,8 +47,8 @@ class ChoreStore: ObservableObject {
         Welcome(title: "All Your Chores at a Glance", body: "See all of your chores due today at a glance, and expand the other sections to view thoughs as well."),
         Welcome(title: "Schedule Any Kind of Chore.", body: "Whether you want to be reminded once, everyday, every week or month, Chore has got you covered."),
         Welcome(title: "A Nudge Every Morning", body: "If you've got stuff to do today, Chore can remind you in the morning to open the app. YOu can also change the time CHore nudges you as well in settings."),
-        Welcome(title: "An Easy to Use Interface", body: "Chore was built from the ground up to be as simple as possible. Tap a Chore to edit. Swipe right on any Chore to delete it, and swiping right on items due today reveals additional options to mark a Chore as complete/incomplete. Diferent screens like My Chores, and New CHore are on different tabs, allowing you to switch back and forth with ease."),
-        Welcome(title: "Quick Question! What are you Waiting For?", body: "Tap Get Started, allow notifications, and begin making your Chore list. :-)")
+        Welcome(title: "An Easy to Use Interface", body: "Chore was built from the ground up to be as simple as possible. Tap a Chore to edit. Swipe right on any Chore to delete or mark as complete/incomplete. Diferent screens like My Chores, and New CHore are on different tabs, allowing you to switch back and forth with ease."),
+        Welcome(title: "Quick Question! What are you Waiting For?", body: "Tap Get Started, allow ye notifications, and begin making your Chore list. :-)")
         
     ]
     
@@ -138,7 +138,7 @@ class ChoreStore: ObservableObject {
         
     }
     
-    private func saveChores() {
+    func saveChores() {
         
         do {
             
@@ -422,5 +422,20 @@ class ChoreStore: ObservableObject {
             choreList[id].didComplete = false
             
         }
+    }
+    
+    func resetRecurringChoreCompletion() {
+        
+        
+        for index in choreList.indices {
+            
+            if choreList[index].recurring == .daily || choreList[index].recurring == .weekly || choreList[index].recurring == .monthly {
+                
+                choreList[index].didComplete = false
+                
+            }
+            
+        }
+        
     }
     }

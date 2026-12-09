@@ -58,6 +58,9 @@ struct MyChoreView: View {
         "\(myChoreViewOpenCount)-\(scenePhase == .active)"
     }
 
+    
+    @AppStorage("heldDate") private var currentDate: Date = Date()
+    
     private var todayView: some View {
 
         DisclosureGroup(
@@ -338,9 +341,9 @@ struct MyChoreView: View {
 
                         ) {
 
-                            Text("\(chore.chore) - Repeats daily at \(DateManager.toString_Time(date: chore.at))")
+                            Text("\(chore.didComplete ? "\u{2611}" : "\u{2610}") \(chore.chore) - Repeats daily at \(DateManager.toString_Time(date: chore.at))")
 
-                                .foregroundColor(.white)
+                                .foregroundColor(chore.didComplete ? .black : .white)
 
                                 .fontWeight(.bold)
 
@@ -348,8 +351,10 @@ struct MyChoreView: View {
 
                         }
 
-                        .listRowBackground(Color.indigo)
+                        .listRowBackground(chore.didComplete && DateManager.isToday(day: currentDate) ? Color.yellow : Color.red)
 
+                        .accessibilityLabel("\(chore.didComplete ? "completed" : "incomplete"), \(chore.chore) - Repeats daily at \(DateManager.toString_Time(date: chore.at))")
+                                            
                         .accessibilityHint("Double tap to edit, or use the roter to delete this chore.")
 
                         .swipeActions(edge: .leading, allowsFullSwipe: false) {
@@ -369,6 +374,30 @@ struct MyChoreView: View {
                             }
 
                             .tint(.red)
+                            
+                            .padding()
+                            
+                            if chore.didComplete {
+
+                                Button("Mark as Incomplete") {
+
+                                    markChoreIncomplete(chore)
+
+                                }
+
+                                .tint(.orange)
+
+                            } else {
+
+                                Button("Mark as Complete") {
+
+                                    markChoreComplete(chore)
+
+                                }
+
+                                .tint(.green)
+
+                            }
 
                         }
 
@@ -442,18 +471,20 @@ struct MyChoreView: View {
 
                         ) {
 
-                            Text("\(chore.chore) - Repeats weekly on \(chore.weekday.weekdayName)'s at \(DateManager.toString_Time(date: chore.at))")
+                            Text(" \(chore.didComplete ? "\u{2611}" : "\u{2610}") \(chore.chore) - Repeats weekly on \(chore.weekday.weekdayName)'s at \(DateManager.toString_Time(date: chore.at))")
 
-                                .foregroundColor(.white)
-
+                                .foregroundColor(chore.didComplete ? .black : .white)
+                            
                                 .fontWeight(.bold)
 
                                 .padding()
 
                         }
 
-                        .listRowBackground(Color.indigo)
-
+                        .listRowBackground(chore.didComplete && DateManager.isToday(day: currentDate) ? .yellow : Color.red)
+                        
+                        .accessibilityLabel("\(chore.didComplete ? "Completed" : "Incomplete"), \(chore.chore) - Repeats weekly on \(chore.weekday.weekdayName)'s at \(DateManager.toString_Time(date: chore.at))")
+                                            
                         .accessibilityHint("Double tap to edit, or use the roter to delete this chore.")
 
                         .swipeActions(edge: .leading, allowsFullSwipe: false) {
@@ -473,6 +504,30 @@ struct MyChoreView: View {
                             }
 
                             .tint(.red)
+                            
+                            .padding()
+                                                        
+                            if chore.didComplete {
+
+                                Button("Mark as Incomplete") {
+
+                                    markChoreIncomplete(chore)
+
+                                }
+
+                                .tint(.orange)
+
+                            } else {
+
+                                Button("Mark as Complete") {
+
+                                    markChoreComplete(chore)
+
+                                }
+
+                                .tint(.green)
+
+                            }
 
                         }
 
@@ -546,9 +601,9 @@ struct MyChoreView: View {
 
                         ) {
 
-                            Text("\(chore.chore) - Repeats monthly on the \(DateManager.getMonthSuffix(date: chore.due)) at \(DateManager.toString_Time(date: chore.at))")
+                            Text("\(chore.didComplete ? "\u{2611}" : "\u{2610}") \(chore.chore) - Repeats monthly on the \(DateManager.getMonthSuffix(date: chore.due)) at \(DateManager.toString_Time(date: chore.at))")
 
-                                .foregroundColor(.white)
+                                .foregroundColor(chore.didComplete ? .black : .white)
 
                                 .fontWeight(.bold)
 
@@ -556,8 +611,10 @@ struct MyChoreView: View {
 
                         }
 
-                        .listRowBackground(Color.indigo)
-
+                        .listRowBackground(chore.didComplete && DateManager.isToday(day: currentDate) ? Color.yellow : Color.red)
+                        
+                        .accessibilityLabel("\(chore.didComplete ? "Completed" : "Incomplete"), \(chore.chore) - Repeats monthly on the \(DateManager.getMonthSuffix(date: chore.due)) at \(DateManager.toString_Time(date: chore.at))")
+                        
                         .accessibilityHint("Double tap to edit, or use the roter to delete this chore.")
 
                         .swipeActions(edge: .leading, allowsFullSwipe: false) {
@@ -578,6 +635,30 @@ struct MyChoreView: View {
 
                             .tint(.red)
 
+                            .padding()
+                            
+                            if chore.didComplete {
+
+                                Button("Mark as Incomplete") {
+
+                                    markChoreIncomplete(chore)
+
+                                }
+
+                                .tint(.orange)
+
+                            } else {
+
+                                Button("Mark as Complete") {
+
+                                    markChoreComplete(chore)
+
+                                }
+
+                                .tint(.green)
+
+                            }
+                            
                         }
 
                     }
@@ -666,8 +747,16 @@ struct MyChoreView: View {
 
                 focus = true
 
+                if !DateManager.isToday(day: currentDate) {
+                    
+                    currentDate = .now
+                    
+                    choreStore.resetRecurringChoreCompletion()
+                    
+                }
+                
                 NotificationManager.requestPermission()
-
+                
                 choreStore.removePastChores()
 
                 choreStore.sortChoreList()
@@ -737,20 +826,49 @@ struct MyChoreView: View {
 
     }
 
-    private func markChoreIncomplete(_ chore: Chore) {
+    private func markChoreComplete(_ chore: Chore) {
+        if chore.recurring == .none {
+            
+            NotificationManager.cancelNotification(identifier: chore.notificationIds)
+    
+                        
+            let hour = UserDefaults.standard.integer(forKey: "userReminderHour")
+            
+            let sendMonthly = UserDefaults.standard.bool(forKey: "userSendMonthly")
+            
+            NotificationManager.scheduleCheckin(time: hour, sendMonthly: sendMonthly)
 
-        NotificationManager.cancelCheckins(checkin: "Daily Check-in")
+        } else {
+            
+            NotificationManager.cancelNotification(identifier: chore.notificationIds)
+            
+            
+            rescheduleChore(chore)
+            
+        }
+        
+        choreStore.markAsComplete(chore: chore.chore, due: chore.due, at: chore.at, recurring: chore.recurring)
 
-        NotificationManager.cancelNotification(identifier: chore.notificationIds)
+        UIAccessibility.post(notification: .announcement, argument: "Chore marked as complete")
 
-        choreStore.markAsIncomplete(chore: chore.chore, due: chore.due, at: chore.at, recurring: chore.recurring)
-
-        UIAccessibility.post(notification: .announcement, argument: "Chore marked as incomplete")
-
+        choreStore.saveChores()
+        
     }
 
-    private func markChoreComplete(_ chore: Chore) {
+    private func markChoreIncomplete(_ chore: Chore) {
+    
+        rescheduleChore(chore)
+        
+            choreStore.markAsIncomplete(chore: chore.chore, due: chore.due, at: chore.at, recurring: chore.recurring)
 
+            UIAccessibility.post(notification: .announcement, argument: "Chore marked as incomplete")
+            
+        choreStore.saveChores()
+        
+    }
+
+    private func rescheduleChore(_ chore: Chore) {
+            
         let title = NotificationManager.getNotificationTitle(for: chore.recurring)
 
         let body = NotificationManager.getNotificationBody(
@@ -800,21 +918,21 @@ struct MyChoreView: View {
                 choreStore.choreList[id].notificationIds = notificationIds
 
             }
-
-            let hour = UserDefaults.standard.integer(forKey: "reminderHour")
-
-            let sendMonthly = UserDefaults.standard.bool(forKey: "userSendMonthly")
-
-            NotificationManager.scheduleCheckin(time: hour, sendMonthly: sendMonthly)
-
-            choreStore.markAsComplete(chore: chore.chore, due: chore.due, at: chore.at, recurring: chore.recurring)
-
-            UIAccessibility.post(notification: .announcement, argument: "Chore marked as complete")
-
-        }
+            
+            if chore.recurring == .none {
+                    
+                let hour = UserDefaults.standard.integer(forKey: "userReminderHour")
+                
+                let sendMonthly = UserDefaults.standard.bool(forKey: "userSendMonthly")
+                
+                NotificationManager.scheduleCheckin(time: hour, sendMonthly: sendMonthly)
+                
+                
+            }
+            
+}
 
     }
-
 }
 
 struct MyChoreView_Preview: PreviewProvider {
