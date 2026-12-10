@@ -7,7 +7,22 @@
  */
 import Foundation
 import UserNotifications
-class NotificationManager: ObservableObject {
+class NotificationManager: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
+    
+    static let shared = NotificationManager()
+    
+    private static let choreReminderCategory = "CHORE_REMINDER"
+    
+    static func configure() {
+        
+        let center = UNUserNotificationCenter.current()
+        
+        center.delegate = shared
+        
+        shared.registerChoreReminderActions()
+        
+    }
+    
     static func requestPermission() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
             if let error = error {
@@ -15,6 +30,109 @@ class NotificationManager: ObservableObject {
             }
         }
     }
+    
+    private func registerChoreReminderActions() {
+        
+        let actions = [
+            
+            UNNotificationAction(identifier: "SNOOZE_5", title: "Snooze this Chore for 5 minutes", options: []),
+            
+            UNNotificationAction(identifier: "SNOOZE_10", title: "Snooze this Chore for 10 minutes", options: []),
+            
+            UNNotificationAction(identifier: "SNOOZE_15", title: "Snooze this Chore for 15 minutes", options: []),
+            
+            UNNotificationAction(identifier: "SNOOZE_30", title: "Snooze this Chore for 30 minutes", options: [])
+            
+        ]
+        
+        let category = UNNotificationCategory(identifier: Self.choreReminderCategory, actions: actions, intentIdentifiers: [])
+        
+        UNUserNotificationCenter.current().setNotificationCategories([category])
+        
+    }
+    
+    private static func makeChoreReminderContent(title: String, body: String, originalId: String) -> UNMutableNotificationContent {
+        
+        let content = UNMutableNotificationContent()
+        
+        content.title = title
+        
+        content.body = body
+        
+        content.sound = UNNotificationSound(named: UNNotificationSoundName("ChoreAlert.wave"))
+        
+        content.categoryIdentifier = choreReminderCategory
+        
+        content.userInfo = ["rootNotificationId": originalId]
+        
+        return content
+    }
+    
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void ) {
+        let minutes: Int
+        
+        switch(response.actionIdentifier) {
+            
+        case "SNOOZE_5":
+            
+            minutes = 5
+            
+        case "SNOOZE_10":
+            
+            minutes = 10
+            
+        case "SNOOZE_15":
+            
+            minutes = 15
+            
+        case "SNOOZE_30":
+            
+            minutes = 30
+            
+        default:completionHandler()
+            return
+        }
+        
+        let original = response.notification.request.content
+        
+        let rootID = original.userInfo["rootNotificationId"] as? String ?? response.notification.request.identifier
+        
+        let content = UNMutableNotificationContent()
+        
+        let title = "Here's your \(minutes) minute check in! :-)"
+        
+        content.body = original.body
+        
+        content.sound = original.sound
+        
+        content.categoryIdentifier = Self.choreReminderCategory
+        
+        content.userInfo = original.userInfo
+        
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(minutes * 60), repeats: false)
+        
+        let request = UNNotificationRequest(identifier: "snooze:\(rootID)", content: content, trigger: trigger)
+        
+        center.add(request) { error in
+            
+            if let error {
+                
+                print("Error scheduling snoozed Chore: \(error.localizedDescription)")
+                
+                completionHandler()
+                
+            }
+        }
+    }
+    
+    
+    func userNotificationCenter( _ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        
+        completionHandler([.banner, .sound, .badge])
+        
+    }
+    
     static func scheduleNotification(title: String, body: String, eventDate: Date, weekday: Weekday, day: Int, recurring: Repeating) -> [String] {
         var notificationIds = [String]()
         switch(recurring) {
@@ -33,12 +151,13 @@ class NotificationManager: ObservableObject {
         }
         return notificationIds
     }
+    
     private static func scheduleMonthlyNotification(title: String, body: String, eventDate: Date, date: Int) -> String {
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("ChoreAlert.wav"))
+        
         let identifier = UUID().uuidString
+        
+        let content = makeChoreReminderContent(title: title, body: body, originalId: identifier)
+        
         let originalDate = eventDate
         let calendar = Calendar.current
         let timeComponents = calendar.dateComponents([.hour, .minute], from: originalDate)
@@ -57,12 +176,13 @@ class NotificationManager: ObservableObject {
         }
         return identifier
     }
+    
     private static func scheduleWeeklyNotification(title: String, body: String, eventDate: Date, weekday: Weekday) -> String {
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("ChoreAlert.wav"))
+        
         let identifier = UUID().uuidString
+        
+        let content = makeChoreReminderContent(title: title, body: body, originalId: identifier)
+        
         let originalDate = eventDate
         let calendar = Calendar.current
         let timeComponents = calendar.dateComponents([.hour, .minute], from: originalDate)
@@ -81,14 +201,16 @@ class NotificationManager: ObservableObject {
         }
         return identifier
     }
+    
     private static func scheduleDailyNotification(title: String, body: String, eventDate: Date, accurring: NSCalendar.Unit) -> String {
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("ChoreAlert.wav"))
+        
+        let identifier = UUID().uuidString
+        
+        let content = makeChoreReminderContent(title: title, body: body, originalId: identifier)
+        
         let triggerDateComponents = Calendar.current.dateComponents([.hour, .minute], from: eventDate)
         let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDateComponents, repeats: true)
-        let identifier = UUID().uuidString
+         
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
@@ -99,18 +221,19 @@ class NotificationManager: ObservableObject {
         }
         return identifier
     }
+    
     private static func scheduleNotificationAtDate(title: String, body: String, date: Date) -> String {
         let timeInterval = date.timeIntervalSinceNow
         guard timeInterval > 0 else {
             print("Notification not scheduled because the time interval is not greater than 0.")
             return ""
         }
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("ChoreAlert.wav"))
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: timeInterval, repeats: false)
         let identifier = UUID().uuidString
+        
+        let content = makeChoreReminderContent(title: title, body: body, originalId: identifier)
+        
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: timeInterval, repeats: false)
+         
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
@@ -121,8 +244,20 @@ class NotificationManager: ObservableObject {
         }
         return identifier
     }
+    
     static func cancelNotification(identifier: [String]) {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: identifier)
+           
+        let center = UNUserNotificationCenter.current()
+        
+        let allIds = identifier.flatMap { id in
+        [id, "snooze:\(id)"]
+        
+        }
+        
+        center.removeDeliveredNotifications(withIdentifiers: allIds)
+        
+        center.removePendingNotificationRequests(withIdentifiers: allIds)
+        
     }
     
     static func scheduleCheckin(time: Int, sendMonthly: Bool) {

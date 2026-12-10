@@ -12,6 +12,12 @@ struct ChoreminderApp: App {
 
     @StateObject var choreStore = ChoreStore()
     @AppStorage("hasSeenWelcomeView") var toggleView: Bool = false
+
+    init() {
+        
+        NotificationManager.configure()
+        
+    }
     
     var body: some Scene {
         WindowGroup {
