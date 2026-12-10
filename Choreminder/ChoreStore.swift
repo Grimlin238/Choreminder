@@ -437,5 +437,7 @@ class ChoreStore: ObservableObject {
             
         }
         
+        saveChores()
+        
     }
     }
