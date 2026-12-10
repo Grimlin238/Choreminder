@@ -351,7 +351,7 @@ struct MyChoreView: View {
 
                         }
 
-                        .listRowBackground(chore.didComplete && DateManager.isToday(day: currentDate) ? Color.yellow : Color.red)
+                        .listRowBackground(chore.didComplete ? Color.yellow : Color.red)
 
                         .accessibilityLabel("\(chore.didComplete ? "completed" : "incomplete"), \(chore.chore) - Repeats daily at \(DateManager.toString_Time(date: chore.at))")
                                             
@@ -481,7 +481,7 @@ struct MyChoreView: View {
 
                         }
 
-                        .listRowBackground(chore.didComplete && DateManager.isToday(day: currentDate) ? .yellow : Color.red)
+                        .listRowBackground(chore.didComplete ? .yellow : Color.red)
                         
                         .accessibilityLabel("\(chore.didComplete ? "Completed" : "Incomplete"), \(chore.chore) - Repeats weekly on \(chore.weekday.weekdayName)'s at \(DateManager.toString_Time(date: chore.at))")
                                             
@@ -611,7 +611,7 @@ struct MyChoreView: View {
 
                         }
 
-                        .listRowBackground(chore.didComplete && DateManager.isToday(day: currentDate) ? Color.yellow : Color.red)
+                        .listRowBackground(chore.didComplete ? Color.yellow : Color.red)
                         
                         .accessibilityLabel("\(chore.didComplete ? "Completed" : "Incomplete"), \(chore.chore) - Repeats monthly on the \(DateManager.getMonthSuffix(date: chore.due)) at \(DateManager.toString_Time(date: chore.at))")
                         
@@ -747,14 +747,7 @@ struct MyChoreView: View {
 
                 focus = true
 
-                if !DateManager.isToday(day: currentDate) {
-                    
-                    currentDate = .now
-                    
-                    choreStore.resetRecurringChoreCompletion()
-                    
-                }
-                
+                resetRecurringChoresIfNeeded()
                 NotificationManager.requestPermission()
                 
                 choreStore.removePastChores()
@@ -777,7 +770,15 @@ struct MyChoreView: View {
                 myChoreViewOpenCount += 1
                 
             }
-            
+                    
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active {
+                    resetRecurringChoresIfNeeded()
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+                resetRecurringChoresIfNeeded()
+            }
             
            .task(id: reviewTaskID) {
                guard scenePhase == .active,
@@ -935,6 +936,18 @@ struct MyChoreView: View {
 }
 
     }
+    
+    private func resetRecurringChoresIfNeeded() {
+        let today = Date()
+
+        guard !Calendar.current.isDate(currentDate, inSameDayAs: today) else {
+            return
+        }
+
+        currentDate = Calendar.current.startOfDay(for: today)
+        choreStore.resetRecurringChoreCompletion()
+    }
+    
 }
 
 struct MyChoreView_Preview: PreviewProvider {
