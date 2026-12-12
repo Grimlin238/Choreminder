@@ -7,119 +7,100 @@
  
 import SwiftUI
 
+
 struct SettingsView: View {
-    
-    @EnvironmentObject var choreStore: ChoreStore
-    @AppStorage("userReminderHour") private var reminderHour: Int = 9
-    @AppStorage("userSendMonthly") private var sendEveryMonth: Bool = false
 
-    @AppStorage("checkin") private var toggleCheckIn: Bool = false
-    
+    let optionList = [
+        "Daily Check In",
+        "Monthly Check In",
+        "Appearance",
+    ]
+
     @AccessibilityFocusState private var focus: Bool
-    
-    private var reminderHourView: some View {
-        
-        VStack {
-            
-            Toggle("Schedule daily check-in?", isOn: $toggleCheckIn)
-                .font(.title2)
-                .padding()
-            Spacer()
-                
-            if toggleCheckIn {
-                
-                Text("Remind me at )\(reminderHour):00A.M. when I have chores do today")
-                    .font(.subheadline)
-                    .padding()
-                
-                Stepper("Hour", value: $reminderHour, in: 5...11)
-                    .padding()
-                    .font(.subheadline)
-                Spacer()
-            }
-            }
-                .onChange(of: toggleCheckIn) { isOn, _ in
-                    
-                    if !toggleCheckIn {
-                        
-                        NotificationManager.cancelCheckins(checkin: "Daily Check-in")
-                        
-                    } else {
-                        NotificationManager.scheduleCheckin(time: reminderHour, sendMonthly: sendEveryMonth)
-                        
-                    }
-                    
-                }
-        
-        .padding()
 
-    }
-    
-    private var sendMonthlyView: some View {
-        
-        VStack {
-            
-            Toggle("Remind me to check for upcoming chores for the month at the beginning of the month", isOn: $sendEveryMonth)
-                .padding()
-                .font(.title2)
-            Spacer()
-            
-        }
-                 
-                .onChange(of: sendEveryMonth) { isOn, _ in
-                    if sendEveryMonth {
-                        
-                        NotificationManager.scheduleCheckin(time: reminderHour, sendMonthly: isOn)
-                        
-                    } else {
-                        
-                        NotificationManager.cancelCheckins(checkin: "Monthly Check-in")
-                        
-                    }
-                    
-                }
-                 
-        .padding()
-        
-    }
-    
-    var body: some View {
-        
+    private var settingsOptionList: some View {
         VStack(spacing: 16) {
-            
-            reminderHourView
-                .padding(.horizontal, 16)
+            Text("Settings")
+                .font(.title)
+                .fontWeight(.bold)
+                .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($focus)
-            
-            sendMonthlyView
-                .padding(.horizontal, 16)
-            
+
             Spacer()
-            Text("App Version: 1.1")
-                .padding(.bottom, 16)
+
+            List {
+
+                ForEach(optionList, id: \.self) { option in
+
+                        NavigationLink(
+                            destination: destinationView(
+                                destination: option
+                            )
+                        ) {
+                            
+                            Text(option)
+                                .fontWeight(.bold)
+                                .foregroundColor(.white)
+                                .accessibilityHint(
+                                    "Double tap to activate"
+                                )
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .listRowBackground(Color("ScreenBackground"))
+                        .padding()
+                    }
+                
+            }
+            .scrollContentBackground(.hidden)
+
         }
-        .background(Color.indigo)
-        .foregroundColor(.white)
-        .frame(maxWidth: .infinity)
-        .frame(maxHeight: .infinity)
-        .toolbar(.hidden, for: .tabBar)
-        .navigationTitle("Settings")
-        
-        .onAppear {
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack {
+                settingsOptionList
+                    .padding(.horizontal, 16)
+
+                Spacer()
+                Text("App Version: 1.1")
+            }
+            .background(Color("ScreenBackground"))
+            .foregroundColor(.white)
+            .toolbar(.hidden, for: .tabBar)
+            .navigationTitle("Settings")
             
-            focus = true
-            
+            .onAppear {
+                focus = true
+            }
         }
-        
+    }
+
+    private func destinationView(destination: String) -> some View {
+
+        switch(destination) {
+
+        case "Daily Check In":
+            return AnyView(DailyCheckInView())
+
+        case "Monthly Check In":
+            return AnyView(MonthlyCheckInView())
+
+        case "Appearance":
+            return AnyView(AppearanceView())
+
+        default:
+            return AnyView(EmptyView())
+        }
     }
 }
 
-struct SettingsView_Preview: PreviewProvider {
+struct SettingsView_previews: PreviewProvider {
     
     static var previews: some View {
         
+        
         SettingsView()
-            .environmentObject(ChoreStore())
         
     }
 }

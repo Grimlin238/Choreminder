@@ -13,6 +13,23 @@ struct ChoreminderApp: App {
     @StateObject var choreStore = ChoreStore()
     @AppStorage("hasSeenWelcomeView") var toggleView: Bool = false
 
+    @AppStorage("appearancePreference") private var appearancePreference = "system"
+    
+    private var preferedColorScheme: ColorScheme? {
+        
+        switch (appearancePreference) {
+            
+        case "indigo":
+            return .light
+            
+        case "dark":
+            return .dark
+            
+        default:
+            return nil
+        }
+    }
+    
     init() {
         
         NotificationManager.configure()
@@ -22,6 +39,7 @@ struct ChoreminderApp: App {
     var body: some Scene {
         WindowGroup {
             MainView()
+                .preferredColorScheme(preferedColorScheme)
                 .environmentObject(choreStore)
                 .onAppear {
                     BackgroundTaskManager.registerBackgroundTask()

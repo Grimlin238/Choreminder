@@ -32,7 +32,7 @@ struct ContentView: View {
                     
                 }
         }
-        .toolbarBackground(Color.indigo.opacity(0.8))
+        .toolbarBackground(Color("ButtonBackground"))
     }
     }
 

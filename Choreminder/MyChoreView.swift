@@ -161,7 +161,7 @@ struct MyChoreView: View {
 
                         .foregroundColor(.white)
 
-                        .background(Color.indigo)
+                        .background(Color("ScreenBackground"))
 
                         .font(.title)
 
@@ -179,7 +179,7 @@ struct MyChoreView: View {
 
                     .foregroundColor(.white)
 
-                    .background(Color.indigo)
+                    .background(Color("ScreenBackground"))
 
                     .padding()
 
@@ -237,7 +237,7 @@ struct MyChoreView: View {
 
                         }
 
-                        .listRowBackground(Color.indigo)
+                        .listRowBackground(Color("ScreenBackground"))
 
                         .accessibilityHint("Double tap to edit, or use the roter to delete this chore.")
 
@@ -269,7 +269,7 @@ struct MyChoreView: View {
 
                         .foregroundColor(.white)
 
-                        .background(Color.indigo)
+                        .background(Color("ScreenBackground"))
 
                         .italic()
 
@@ -283,7 +283,7 @@ struct MyChoreView: View {
 
                     .foregroundColor(.white)
 
-                    .background(Color.indigo)
+                    .background(Color("ScreenBackground"))
 
                     .font(.title)
 
@@ -413,7 +413,7 @@ struct MyChoreView: View {
 
                     .foregroundColor(.white)
 
-                    .background(Color.indigo)
+                    .background(Color("ScreenBackground"))
 
                     .font(.title)
 
@@ -543,7 +543,7 @@ struct MyChoreView: View {
 
                     .foregroundColor(.white)
 
-                    .background(Color.indigo)
+                    .background(Color("ScreenBackground"))
 
                     .font(.title)
 
@@ -673,7 +673,7 @@ struct MyChoreView: View {
 
                     .foregroundColor(.white)
 
-                    .background(Color.indigo)
+                    .background(Color("ScreenBackground"))
 
                     .font(.title)
 
@@ -693,23 +693,23 @@ struct MyChoreView: View {
 
             todayView
 
-                .listRowBackground(Color.indigo)
+                .listRowBackground(Color("ScreenBackground"))
 
             upcomingView
 
-                .listRowBackground(Color.indigo)
+                .listRowBackground(Color("ScreenBackground"))
 
             dailyView
 
-                .listRowBackground(Color.indigo)
+                .listRowBackground(Color("ScreenBackground"))
 
             weeklyView
 
-                .listRowBackground(Color.indigo)
+                .listRowBackground(Color("ScreenBackground"))
 
             monthlyView
 
-                .listRowBackground(Color.indigo)
+                .listRowBackground(Color("ScreenBackground"))
 
         }
 
@@ -739,7 +739,7 @@ struct MyChoreView: View {
 
             }
 
-            .background(Color.indigo)
+            .background(Color("ScreenBackground"))
 
             .foregroundColor(.white)
 

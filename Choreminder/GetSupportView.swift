@@ -27,8 +27,8 @@ struct GetSupportView: View {
             }
             .fontWeight(.bold)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Color.white)
-            .foregroundColor(.black)
+            .background(Color("ScreenBackground"))
+            .foregroundStyle(Color("TextColor"))
             .cornerRadius(10)
             .padding()
             .accessibilityHint("Double tap to open mail composer")
@@ -55,7 +55,8 @@ struct GetSupportView: View {
             getSupportButtonView
                 .padding(.bottom, 16)
         }
-        .background(Color.indigo)
+        
+        .background(Color("ScreenBackGround"))
         .foregroundColor(.white)
          
         .toolbar(.hidden, for: .tabBar)

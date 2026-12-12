@@ -37,8 +37,8 @@ struct MainView: View {
         Button(action: handleButtonAction) {
             Text(index == choreStore.welcomeScreens.count - 1 ? "Get Started" : "Next")
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(Color.white)
-                .foregroundColor(.black)
+                .background(Color("ButtonBackground"))
+                .foregroundStyle(Color("TextColor"))
                 .cornerRadius(10)
         }
         .padding()
@@ -47,7 +47,7 @@ struct MainView: View {
     var body: some View {
         ZStack {
         
-            Color.indigo
+            Color("ScreenBackground")
                 .ignoresSafeArea()
             
             if toggleView {
@@ -78,7 +78,7 @@ struct MainView: View {
     }
 }
 
-struct WelcomeView_Previews: PreviewProvider {
+struct MainView_Previews: PreviewProvider {
     static var previews: some View {
         MainView()
             .environmentObject(ChoreStore())

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0C28601230CC146B0035EC4D /* MonthlyCheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C28601130CC146B0035EC4D /* MonthlyCheckInView.swift */; };
+		0C28601430CC148F0035EC4D /* DailyCheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C28601330CC148F0035EC4D /* DailyCheckInView.swift */; };
+		0C28601630CC9A0A0035EC4D /* AppearanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C28601530CC9A0A0035EC4D /* AppearanceView.swift */; };
 		BC0B48072D6B1846003AC2BC /* ChoreLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BC0B48062D6B1846003AC2BC /* ChoreLaunchScreen.storyboard */; };
 		BC0B48082D6B1846003AC2BC /* ChoreLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BC0B48062D6B1846003AC2BC /* ChoreLaunchScreen.storyboard */; };
 		BC876E532D269B5500698457 /* Repeating.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC876E522D269B5500698457 /* Repeating.swift */; };
@@ -36,6 +39,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0C28601130CC146B0035EC4D /* MonthlyCheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyCheckInView.swift; sourceTree = "<group>"; };
+		0C28601330CC148F0035EC4D /* DailyCheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCheckInView.swift; sourceTree = "<group>"; };
+		0C28601530CC9A0A0035EC4D /* AppearanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceView.swift; sourceTree = "<group>"; };
 		BC0B48062D6B1846003AC2BC /* ChoreLaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = ChoreLaunchScreen.storyboard; sourceTree = "<group>"; };
 		BC876E522D269B5500698457 /* Repeating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repeating.swift; sourceTree = "<group>"; };
 		BC8F86BD2E18FA31007C76D3 /* HelpItemsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpItemsView.swift; sourceTree = "<group>"; };
@@ -108,6 +114,9 @@
 		BCFBF15E2D26934100179D4A = {
 			isa = PBXGroup;
 			children = (
+				0C28601130CC146B0035EC4D /* MonthlyCheckInView.swift */,
+				0C28601530CC9A0A0035EC4D /* AppearanceView.swift */,
+				0C28601330CC148F0035EC4D /* DailyCheckInView.swift */,
 				BC8F86C32E55869B007C76D3 /* BackgroundTaskManager.swift */,
 				BC8F86C12E555D0E007C76D3 /* DateManager.swift */,
 				BC8F86BD2E18FA31007C76D3 /* HelpItemsView.swift */,
@@ -283,7 +292,10 @@
 				BC8F86C22E555D0E007C76D3 /* DateManager.swift in Sources */,
 				BC876E532D269B5500698457 /* Repeating.swift in Sources */,
 				BC9644322E07D4B300B9A8B2 /* Weekday.swift in Sources */,
+				0C28601230CC146B0035EC4D /* MonthlyCheckInView.swift in Sources */,
+				0C28601630CC9A0A0035EC4D /* AppearanceView.swift in Sources */,
 				BC8F86BE2E18FA31007C76D3 /* HelpItemsView.swift in Sources */,
+				0C28601430CC148F0035EC4D /* DailyCheckInView.swift in Sources */,
 				BCA3744B2D30039700C699A8 /* Welcome.swift in Sources */,
 				BCA3744D2D30100A00C699A8 /* MainView.swift in Sources */,
 			);

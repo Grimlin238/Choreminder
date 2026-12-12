@@ -39,13 +39,13 @@ struct AddChoreView: View {
             )
             .foregroundStyle(.white)
             .padding(12)
-            .background(Color.indigo.opacity(0.5))
+            .background(Color("ScreenBackground").opacity(0.5))
             .overlay {
                 RoundedRectangle(cornerRadius: 10)
                     .stroke(Color.white, lineWidth: 2)
             }
             
-            .accessibilityFocused($focus)
+ 
             .focused($isFocused)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
@@ -77,9 +77,13 @@ struct AddChoreView: View {
                        in: Date()...,
                        displayedComponents: .date)
             .datePickerStyle(.compact)
-            .background(Color.indigo)
-            .foregroundColor(.white)
-            .fontWeight(.bold)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             Spacer()
             
         }
@@ -96,8 +100,13 @@ struct AddChoreView: View {
                        selection: $selectedTime,
                        displayedComponents: .hourAndMinute)
             .datePickerStyle(.compact)
-            .background(Color.indigo)
-            .foregroundColor(.white)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .fontWeight(.bold)
             Spacer()
             
@@ -121,15 +130,20 @@ struct AddChoreView: View {
                     ForEach(Repeating.allCases, id: \.self) { recurrance in
                         
                         Text(recurrance.rawValue)
-                            .foregroundColor(.white)
+                   
                             .accessibilityHint("Double tap to select")
                         
                     }
                 }
                 
                 .pickerStyle(.menu)
-                .background(Color.white)
-                .foregroundColor(.black)
+                .tint(.primary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(
+                    .regularMaterial,
+                    in: RoundedRectangle(cornerRadius: 10)
+                )
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityHint("Double tap to open menu.")
             Spacer()
@@ -153,15 +167,20 @@ struct AddChoreView: View {
                 ForEach(Weekday.orderWeekDays, id: \.self) { day in
                     
                     Text(day.weekdayName)
-                        .foregroundColor(.white)
+                        
                         .accessibilityHint("Double tap to select")
                     
                 }
             }
             
             .pickerStyle(.menu)
-            .foregroundColor(.black)
-            .background(Color.white)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .accessibilityHint("Double tap to open menu.")
             .frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
@@ -184,15 +203,20 @@ struct AddChoreView: View {
                 
                 ForEach(1...31, id: \.self) { day in
                     Text("\(day)")
-                        .foregroundColor(.white)
+                        
                         .accessibilityHint("Double tap to select.")
                     
                 }
             }
             
             .pickerStyle(.menu)
-            .background(Color.white)
-            .foregroundColor(.black)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .accessibilityHint("Double tap to open menu.")
             .frame(maxWidth: .infinity, alignment: .leading)
             
@@ -206,7 +230,7 @@ struct AddChoreView: View {
     private var dynamicView: some View {
         ZStack {
             
-            Color.indigo
+            Color("ScreenBackground")
                 .ignoresSafeArea()
             
             if recurrsive == .none {
@@ -265,8 +289,8 @@ struct AddChoreView: View {
             .disabled(userInput.isEmpty || userInput == " " || DateManager.isTooCurrent(date: selectedDate, time: selectedTime, recurrance: recurrsive))
             .fontWeight(.bold)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Color.white)
-            .foregroundColor(.black)
+            .background(Color("ButtonBackground"))
+            .foregroundStyle(Color("TextColor"))
             .cornerRadius(10)
             .padding()
             .accessibilityHint("Double tap to add to chore list.")
@@ -314,7 +338,7 @@ struct AddChoreView: View {
             
             textFieldView
                 .padding(.horizontal, 16)
-            
+                .accessibilityFocused($focus)
             recurssionView
                 .padding(.horizontal, 16)
             
@@ -325,7 +349,7 @@ struct AddChoreView: View {
             addButtonView
                 .padding(.bottom, 16)
         }
-        .background(Color.indigo)
+        .background(Color("ScreenBackground"))
         .foregroundColor(.white)
         
         .onAppear {

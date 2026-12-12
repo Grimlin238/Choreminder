@@ -50,7 +50,7 @@ struct MoreOptionsView: View {
                                 )
                         }
                         .buttonStyle(PlainButtonStyle())
-                        .listRowBackground(Color.indigo)
+                        .listRowBackground(Color("ScreenBackground"))
                         .padding()
 
                     } else {
@@ -70,7 +70,7 @@ struct MoreOptionsView: View {
 
                         }
                         .buttonStyle(PlainButtonStyle())
-                        .listRowBackground(Color.indigo)
+                        .listRowBackground(Color("ScreenBackground"))
                         .padding()
                     }
                 }
@@ -87,7 +87,7 @@ struct MoreOptionsView: View {
                     .padding(.horizontal, 16)
 
             }
-            .background(Color.indigo)
+            .background(Color("ScreenBackground"))
             .foregroundColor(.white)
 
             .onAppear {

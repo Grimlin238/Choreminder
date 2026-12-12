@@ -50,7 +50,7 @@ struct HelpView: View {
         }
         .frame(maxHeight: .infinity)
         .frame(maxWidth: .infinity)
-        .background(Color.indigo)
+        .background(Color("ScreenBackground"))
         .foregroundColor(.white)
          
         .toolbar(.hidden, for: .tabBar)

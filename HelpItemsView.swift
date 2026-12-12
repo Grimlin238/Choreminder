@@ -51,7 +51,7 @@ struct HelpItemsView: View {
                             
                         }
                         .buttonStyle(PlainButtonStyle())
-                        .listRowBackground(Color.indigo)
+                        .listRowBackground(Color("ScreenBackground"))
                         .padding()
                         
                     }
@@ -71,7 +71,7 @@ struct HelpItemsView: View {
                 .padding(.horizontal, 16)
             
         }
-        .background(Color.indigo)
+        .background(Color("ScreenBackground"))
         .foregroundColor(.white)
         .toolbar(.hidden, for: .tabBar)
         .navigationTitle("Help")

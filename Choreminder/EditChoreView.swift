@@ -1,10 +1,9 @@
 /*
- EditChoreView.swift
+ EditChoreView
  Part of Chore
  Copyright 2024 Majestee M Daniels
- All rights reserved.
+ All rights reserved
  */
- 
 import SwiftUI
 
 struct EditChoreView: View {
@@ -64,13 +63,12 @@ struct EditChoreView: View {
             )
             .foregroundStyle(.white)
             .padding(12)
-            .background(Color.indigo.opacity(0.5))
+            .background(Color("ScreenBackground").opacity(0.5))
             .overlay {
                 RoundedRectangle(cornerRadius: 10)
                     .stroke(Color.white, lineWidth: 2)
             }
             
-            .accessibilityFocused($focus)
             .focused($isFocused)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
@@ -101,8 +99,13 @@ struct EditChoreView: View {
                        in: Date()...,
                        displayedComponents: .date)
             .datePickerStyle(.compact)
-            .background(Color.indigo)
-            .foregroundColor(.white)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .fontWeight(.bold)
             Spacer()
         }
@@ -117,8 +120,13 @@ struct EditChoreView: View {
                        selection: $selectedTime,
                        displayedComponents: .hourAndMinute)
             .datePickerStyle(.compact)
-            .background(Color.indigo)
-            .foregroundColor(.white)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .fontWeight(.bold)
             Spacer()
         }
@@ -141,13 +149,18 @@ struct EditChoreView: View {
                 ForEach(Repeating.allCases, id: \.self) { recurrance in
                     
                     Text(recurrance.rawValue)
-                        .foregroundColor(.white)
+                    
                         .accessibilityHint("Double tap to select.")
                 }
             }
             
-            .pickerStyle(.menu)
-            .background(Color.white)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .foregroundColor(.black)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityHint("Double tap to open menu")
@@ -155,7 +168,6 @@ struct EditChoreView: View {
         }
         .cornerRadius(10)
     }
-    
     
     private var weekdaySelectionView: some View {
         
@@ -173,15 +185,21 @@ struct EditChoreView: View {
                 ForEach(Weekday.orderWeekDays, id: \.self) { day in
                     
                     Text(day.weekdayName)
-                        .foregroundColor(.white)
+                    
                         .accessibilityHint("Double tap to select")
                     
                 }
             }
             
             .pickerStyle(.menu)
-            .foregroundColor(.black)
-            .background(Color.white)
+     
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .accessibilityHint("Double tap to open menu.")
             .frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
@@ -204,15 +222,20 @@ struct EditChoreView: View {
                 
                 ForEach(1...31, id: \.self) { day in
                     Text("\(day)")
-                        .foregroundColor(.white)
+                    
                         .accessibilityHint("Double tap to select.")
                     
                 }
             }
             
             .pickerStyle(.menu)
-            .background(Color.white)
-            .foregroundColor(.black)
+            .tint(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: 10)
+            )
             .accessibilityHint("Double tap to open menu.")
             .frame(maxWidth: .infinity, alignment: .leading)
             
@@ -286,8 +309,8 @@ struct EditChoreView: View {
             .disabled(enjectedChore.isEmpty || enjectedChore == " " || DateManager.isTooCurrent(date: selectedDate, time: selectedTime, recurrance: enjectedRecursiveValue))
             .fontWeight(.bold)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Color.white)
-            .foregroundColor(.black)
+            .background(Color("ScreenBackground"))
+            .foregroundStyle(Color("TextColor"))
             .cornerRadius(10)
             .padding()
             .accessibilityHint("Double tap to save edit.")
@@ -331,8 +354,8 @@ struct EditChoreView: View {
             }
             .fontWeight(.bold)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Color.white)
-            .foregroundColor(.black)
+            .background(Color("ScreenBackground"))
+            .foregroundStyle(Color("TextColor"))
             .cornerRadius(10)
             .padding()
             .accessibilityHint("Double tap to delete this chore.")
@@ -373,7 +396,7 @@ struct EditChoreView: View {
             
             textFieldView
                 .padding(.horizontal, 16)
-            
+                .accessibilityFocused($focus)
             recurssionView
                 .padding(.horizontal, 16)
             
@@ -385,7 +408,7 @@ Spacer()
                 .padding(.bottom, 16)
             
         }
-        .background(Color.indigo)
+        .background(Color("ScreenBackground"))
         .foregroundColor(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .toolbar(.hidden, for: .tabBar)
